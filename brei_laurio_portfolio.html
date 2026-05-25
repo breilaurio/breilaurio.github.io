@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brei Laurio — Creative Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800;900&family=Space+Grotesk:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ─── RESET & ROOT ─────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --lime:   #C8F135;
+  --orange: #FF5C00;
+  --cyan:   #00CFFF;
+  --violet: #7B2FFF;
+  --yellow: #FFD600;
+  --ink:    #0D0D0D;
+  --ink2:   #161616;
+  --ink3:   #202020;
+  --off:    #F0EDE6;
+  --muted:  #5A5A5A;
+  --serif:  'Barlow Condensed', sans-serif;
+  --sans:   'Space Grotesk', sans-serif;
+  --mono:   'DM Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--off);
+  font-family: var(--sans);
+  font-weight: 400;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ─── CUSTOM CURSOR ────────────────────────────── */
+.cursor {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--lime); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed; width: 38px; height: 38px;
+  border: 1.5px solid rgba(200,241,53,0.5);
+  border-radius: 50%; pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.12s ease, opacity 0.3s;
+}
+body:hover .cursor-ring { opacity: 1; }
+
+/* ─── MARQUEE ──────────────────────────────────── */
+.marquee-outer { overflow: hidden; background: var(--lime); padding: 0.8rem 0; border-bottom: 3px solid var(--ink); }
+.marquee-track { display: flex; width: max-content; animation: marquee 20s linear infinite; }
+.marquee-item {
+  white-space: nowrap; padding: 0 2rem;
+  font-family: var(--serif); font-size: 1rem; font-weight: 800;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink);
+}
+.marquee-dot { color: var(--orange); margin: 0 0.5rem; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ─── NAV ──────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.85rem 3rem;
+  background: rgba(13,13,13,0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #1e1e1e;
+}
+.nav-logo img {
+  height: 42px; width: auto; object-fit: contain;
+}
+.nav-links { display: flex; align-items: center; gap: 0; list-style: none; }
+.nav-links a {
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); font-weight: 500; padding: 0.5rem 1.1rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--lime); }
+.nav-hire {
+  margin-left: 1rem;
+  background: var(--lime); color: var(--ink) !important;
+  padding: 0.55rem 1.4rem !important; font-weight: 700 !important;
+  border-radius: 2px; transition: opacity 0.2s !important;
+}
+.nav-hire:hover { opacity: 0.85; }
+
+/* ─── HERO ─────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  padding: 8rem 3rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 40% 40% at 80% 30%, rgba(123,47,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 20% 70%, rgba(0,207,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-left { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--ink3); border: 1px solid #2a2a2a;
+  padding: 0.35rem 1rem; border-radius: 999px;
+  font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.75rem;
+}
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--lime); animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(5.5rem, 10vw, 11rem);
+  font-weight: 900; line-height: 0.88;
+  letter-spacing: -0.01em; color: var(--off);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.hero-name .c-lime  { color: var(--lime); }
+.hero-name .c-orange{ color: var(--orange); }
+
+.hero-role {
+  font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.75rem;
+  font-family: var(--mono);
+}
+
+.hero-bio {
+  font-size: 1rem; color: #888; line-height: 1.75;
+  max-width: 480px; margin-bottom: 2.5rem;
+}
+.hero-bio strong { color: var(--off); font-weight: 500; }
+
+.hero-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 2.5rem; }
+.pill {
+  padding: 0.4rem 1rem; border-radius: 999px;
+  font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  font-weight: 700; transition: transform 0.15s;
+}
+.pill:hover { transform: scale(1.06) rotate(-1deg); }
+.p-lime   { background: var(--lime);   color: var(--ink); }
+.p-orange { background: var(--orange); color: #fff; }
+.p-cyan   { background: var(--cyan);   color: var(--ink); }
+.p-violet { background: var(--violet); color: #fff; }
+.p-yellow { background: var(--yellow); color: var(--ink); }
+
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-block; padding: 0.85rem 2rem;
+  background: var(--lime); color: var(--ink);
+  font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-weight: 700; border-radius: 2px; transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost {
+  display: inline-block; padding: 0.85rem 2rem;
+  border: 1px solid #2a2a2a; color: var(--muted);
+  font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-weight: 500; border-radius: 2px; transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--off); color: var(--off); }
+
+/* HERO RIGHT — logo display */
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-showcase {
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: var(--ink2);
+  border: 1px solid #2a2a2a;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.logo-showcase::before {
+  content: '';
+  position: absolute; inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(var(--lime), var(--orange), var(--cyan), var(--violet), var(--lime));
+  animation: spin 8s linear infinite;
+  z-index: 0;
+}
+.logo-showcase::after {
+  content: '';
+  position: absolute; inset: 3px;
+  border-radius: 50%;
+  background: var(--ink2);
+  z-index: 1;
+}
+.logo-showcase img {
+  position: relative; z-index: 2;
+  width: 75%; height: 75%; object-fit: contain;
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.logo-float-tag {
+  position: absolute;
+  background: var(--ink3); border: 1px solid #2a2a2a;
+  padding: 0.5rem 1rem; border-radius: 999px;
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  white-space: nowrap;
+}
+.tag-tl { top: 12%; left: -5%; }
+.tag-tr { top: 18%; right: -5%; color: var(--lime); border-color: rgba(200,241,53,0.3); }
+.tag-bl { bottom: 18%; left: -8%; color: var(--orange); border-color: rgba(255,92,0,0.3); }
+.tag-br { bottom: 12%; right: -5%; color: var(--cyan); border-color: rgba(0,207,255,0.3); }
+
+/* ─── STATS BAR ────────────────────────────────── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #1e1e1e;
+  border-bottom: 1px solid #1e1e1e;
+}
+.stat-block {
+  padding: 2.5rem 3rem;
+  border-right: 1px solid #1e1e1e;
+  text-align: center;
+  transition: background 0.2s;
+}
+.stat-block:last-child { border-right: none; }
+.stat-block:hover { background: var(--ink2); }
+.stat-num {
+  font-family: var(--serif); font-size: 4.5rem; font-weight: 900;
+  line-height: 1; margin-bottom: 0.4rem; text-transform: uppercase;
+}
+.stat-num.s-lime   { color: var(--lime); }
+.stat-num.s-orange { color: var(--orange); }
+.stat-num.s-cyan   { color: var(--cyan); }
+.stat-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.stat-note  { font-size: 0.78rem; color: #444; margin-top: 0.4rem; }
+
+/* ─── SECTION BASE ─────────────────────────────── */
+section.work { padding: 5rem 3rem; }
+section.work:nth-child(even) { background: var(--ink2); }
+.sec-header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between; margin-bottom: 2.5rem;
+  padding-bottom: 1.25rem; border-bottom: 1px solid #1e1e1e;
+}
+.sec-meta { display: flex; flex-direction: column; gap: 0.3rem; }
+.sec-num { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+.sec-title {
+  font-family: var(--serif); font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 900; letter-spacing: 0em; line-height: 0.95;
+  color: var(--off); text-transform: uppercase;
+}
+.sec-title .hl {
+  display: inline; padding: 0 0.25rem; border-radius: 3px;
+}
+.hl-lime   { background: var(--lime);   color: var(--ink); }
+.hl-orange { background: var(--orange); color: #fff; }
+.hl-cyan   { background: var(--cyan);   color: var(--ink); }
+.hl-violet { background: var(--violet); color: #fff; }
+.hl-yellow { background: var(--yellow); color: var(--ink); }
+
+.sec-tagline { font-size: 0.78rem; color: var(--muted); font-style: italic; margin-top: 0.3rem; }
+.sec-viewall {
+  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid #2a2a2a;
+  padding: 0.55rem 1.2rem; border-radius: 3px;
+  transition: all 0.2s; font-weight: 500; white-space: nowrap;
+}
+.sec-viewall:hover { border-color: var(--lime); color: var(--lime); }
+
+/* ─── PORTFOLIO GRIDS ──────────────────────────── */
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; }
+
+.gitem {
+  position: relative; overflow: hidden;
+  background: var(--ink3); aspect-ratio: 1/1;
+}
+.gitem-wide { aspect-ratio: 2/1; grid-column: span 2; }
+.gitem img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.gitem:hover img { transform: scale(1.06); }
+
+.gitem-overlay {
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity 0.3s;
+  display: flex; align-items: flex-end; padding: 1rem;
+}
+.gitem:hover .gitem-overlay { opacity: 1; }
+.ov-lime   { background: linear-gradient(to top, rgba(200,241,53,0.8)  0%, transparent 55%); }
+.ov-orange { background: linear-gradient(to top, rgba(255,92,0,0.8)    0%, transparent 55%); }
+.ov-cyan   { background: linear-gradient(to top, rgba(0,207,255,0.8)   0%, transparent 55%); }
+.ov-violet { background: linear-gradient(to top, rgba(123,47,255,0.8)  0%, transparent 55%); }
+.ov-yellow { background: linear-gradient(to top, rgba(255,214,0,0.8)   0%, transparent 55%); }
+
+.gitem-tag {
+  font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 999px;
+}
+.t-lime   { background: var(--lime);   color: var(--ink); }
+.t-orange { background: var(--orange); color: #fff; }
+.t-cyan   { background: var(--cyan);   color: var(--ink); }
+.t-violet { background: var(--violet); color: #fff; }
+.t-yellow { background: var(--yellow); color: var(--ink); }
+
+.see-more-tile {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.5rem;
+  background: var(--ink2); border: 2px dashed #2a2a2a;
+  text-decoration: none; transition: all 0.25s;
+  aspect-ratio: 1/1;
+}
+.see-more-tile:hover { border-color: var(--lime); background: #141a00; }
+.see-more-arrow {
+  font-family: var(--serif); font-size: 2.5rem; font-weight: 800;
+  color: var(--lime); line-height: 1;
+  transition: transform 0.2s;
+}
+.see-more-tile:hover .see-more-arrow { transform: translate(4px,-4px); }
+.see-more-text {
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+
+/* ─── WITTY CALLOUT BANNER ─────────────────────── */
+.callout {
+  padding: 3rem; background: var(--orange);
+  display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+  border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+}
+.callout-text {
+  font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 900; color: #fff; line-height: 1.1; text-transform: uppercase;
+}
+.callout-text em { font-style: normal; color: var(--yellow); }
+.callout-sub { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-top: 0.35rem; }
+.callout-btn {
+  flex-shrink: 0; background: #fff; color: var(--orange);
+  padding: 0.85rem 2rem;
+  font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-weight: 700; border-radius: 2px; transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.callout-btn:hover { opacity: 0.85; }
+
+/* ─── SOFTWARE ─────────────────────────────────── */
+.software-section {
+  padding: 4rem 3rem; background: var(--ink);
+  border-top: 1px solid #1e1e1e;
+}
+.sw-label {
+  font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--muted); text-align: center; margin-bottom: 2rem;
+  display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+}
+.sw-label::before, .sw-label::after {
+  content: ''; flex: 1; max-width: 80px; height: 1px; background: #2a2a2a;
+}
+.sw-grid {
+  display: grid; grid-template-columns: repeat(8,1fr);
+  gap: 1px; background: #1e1e1e;
+}
+.sw-item { background: var(--ink2); padding: 1.5rem 0.75rem; text-align: center; transition: background 0.2s; cursor: default; }
+.sw-item:hover { background: var(--ink3); }
+.sw-abbr { font-family: var(--mono); font-size: 1.05rem; display: block; margin-bottom: 0.4rem; transition: transform 0.2s; }
+.sw-item:hover .sw-abbr { transform: scale(1.15); }
+.sw-name { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.sw-1 .sw-abbr { color: var(--lime);   }
+.sw-2 .sw-abbr { color: var(--orange); }
+.sw-3 .sw-abbr { color: var(--cyan);   }
+.sw-4 .sw-abbr { color: var(--violet); }
+.sw-5 .sw-abbr { color: var(--yellow); }
+.sw-6 .sw-abbr { color: #FF8C00;       }
+.sw-7 .sw-abbr { color: #00C49A;       }
+.sw-8 .sw-abbr { color: #E84040;       }
+.sw-9 .sw-abbr { color: var(--lime); filter: brightness(1.3); }
+
+.sw-divider {
+  grid-column: 1 / -1;
+  background: var(--ink3);
+  padding: 0.6rem 1rem;
+  display: flex; align-items: center; gap: 1rem;
+  border-top: 1px solid #2a2a2a;
+}
+.sw-divider-label {
+  font-family: var(--mono); font-size: 0.62rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--lime);
+  white-space: nowrap;
+}
+.sw-divider-line { flex: 1; height: 1px; background: #2a2a2a; }
+
+/* ─── CONTACT ──────────────────────────────────── */
+.contact-section {
+  padding: 6rem 3rem; background: var(--ink2);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+}
+.contact-eyebrow {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--lime); margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.contact-eyebrow::before { content: '//'; color: var(--muted); }
+.contact-heading {
+  font-family: var(--serif); font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-weight: 900; line-height: 0.92; letter-spacing: 0em;
+  color: var(--off); margin-bottom: 1rem; text-transform: uppercase;
+}
+.contact-heading span { color: var(--lime); }
+.contact-body { font-size: 0.9rem; color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; }
+
+.socials { display: flex; flex-direction: column; gap: 0.6rem; }
+.social-link {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.9rem 1.25rem; border: 1px solid #2a2a2a;
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); transition: all 0.2s; border-radius: 2px; font-weight: 500;
+}
+.social-link:hover { border-color: var(--lime); color: var(--lime); background: rgba(200,241,53,0.04); }
+.social-icon { font-family: var(--mono); font-size: 0.9rem; color: var(--lime); min-width: 1.8rem; }
+
+/* FORM */
+.contact-form { display: flex; flex-direction: column; gap: 0.9rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-label {
+  font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); font-weight: 500;
+}
+.form-input, .form-textarea {
+  background: var(--ink3); border: 1px solid #2a2a2a;
+  padding: 0.85rem 1rem; color: var(--off);
+  font-family: var(--sans); font-size: 0.88rem; font-weight: 300;
+  outline: none; transition: border-color 0.2s; border-radius: 2px; width: 100%;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: #3a3a3a; }
+.form-input:focus, .form-textarea:focus { border-color: var(--lime); }
+.form-textarea { min-height: 120px; resize: vertical; }
+.form-submit {
+  padding: 1rem 2.5rem; background: var(--lime); border: none;
+  color: var(--ink); font-family: var(--sans);
+  font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  font-weight: 700; cursor: pointer; transition: opacity 0.2s;
+  border-radius: 2px; align-self: flex-start;
+}
+.form-submit:hover { opacity: 0.85; }
+
+/* ─── FOOTER ───────────────────────────────────── */
+footer {
+  padding: 1.5rem 3rem; background: var(--ink);
+  border-top: 1px solid #1e1e1e;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo img { height: 36px; width: auto; object-fit: contain; }
+.footer-mid { font-size: 0.68rem; letter-spacing: 0.12em; color: var(--muted); text-align: center; }
+.footer-mid a { color: var(--lime); }
+.footer-copy { font-size: 0.65rem; color: #333; }
+
+/* ─── BACK TO TOP ──────────────────────────────── */
+.back-top {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 800;
+  width: 42px; height: 42px; background: var(--lime); color: var(--ink);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 700; text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s; opacity: 0;
+}
+.back-top.visible { opacity: 1; }
+.back-top:hover { transform: translateY(-3px); }
+
+/* ─── SCROLL ANIMATIONS ────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* ─── FAST TURNAROUND ──────────────────────────── */
+.fast-section {
+  display: grid; grid-template-columns: 280px 1fr;
+  background: var(--ink2);
+  border-top: 1px solid #1e1e1e; border-bottom: 1px solid #1e1e1e;
+}
+.fast-left {
+  background: var(--violet);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1rem;
+  padding: 3rem 2rem;
+}
+.fast-clock {
+  width: 90px; height: 90px; border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.4);
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.clock-hand {
+  position: absolute; bottom: 50%; left: 50%;
+  width: 3px; height: 35px; background: #fff; border-radius: 3px;
+  transform-origin: bottom center;
+  transform: translateX(-50%);
+  animation: tickFast 1s steps(60,end) infinite;
+}
+@keyframes tickFast { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(-50%) rotate(360deg); } }
+.clock-center {
+  width: 8px; height: 8px; background: var(--lime);
+  border-radius: 50%; position: relative; z-index: 2;
+}
+.fast-label {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(255,255,255,0.6); text-align: center;
+}
+.fast-content { padding: 4rem 3.5rem; }
+.fast-eyebrow {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--lime); margin-bottom: 1.25rem;
+}
+.fast-heading {
+  font-family: var(--serif); font-size: clamp(3.5rem, 5vw, 5.5rem);
+  font-weight: 900; line-height: 0.92; text-transform: uppercase;
+  color: var(--off); margin-bottom: 1.5rem; letter-spacing: 0.01em;
+}
+.fast-highlight { color: var(--lime); }
+.fast-body {
+  font-size: 0.95rem; color: #888; line-height: 1.75;
+  max-width: 520px; margin-bottom: 2rem;
+}
+.fast-body strong { color: var(--off); font-weight: 600; }
+.fast-cards { display: flex; gap: 1rem; flex-wrap: wrap; }
+.fast-card {
+  padding: 1.25rem 1.5rem; border-radius: 4px; flex: 1; min-width: 120px;
+}
+.fast-c1 { background: var(--lime); }
+.fast-c2 { background: var(--orange); }
+.fast-c3 { background: var(--ink3); border: 1px solid #2a2a2a; }
+.fast-card-num {
+  font-family: var(--serif); font-size: 2.2rem; font-weight: 900;
+  line-height: 1; margin-bottom: 0.3rem; text-transform: uppercase;
+}
+.fast-c1 .fast-card-num { color: var(--ink); }
+.fast-c2 .fast-card-num { color: #fff; }
+.fast-c3 .fast-card-num { color: var(--violet); }
+.fast-card-label {
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 600; line-height: 1.3;
+}
+.fast-c1 .fast-card-label { color: rgba(13,13,13,0.6); }
+.fast-c2 .fast-card-label { color: rgba(255,255,255,0.7); }
+.fast-c3 .fast-card-label { color: var(--muted); }
+
+/* ─── PHOTO MANIPULATION / STRETCH SECTION ─────── */
+.stretch-section {
+  background: var(--ink);
+  border-top: 1px solid #1e1e1e;
+  border-bottom: 1px solid #1e1e1e;
+  padding: 5rem 3rem;
+  display: flex; flex-direction: column; gap: 3.5rem;
+}
+.stretch-eyebrow {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem;
+}
+.stretch-heading {
+  font-family: var(--serif); font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 900; text-transform: uppercase; line-height: 0.9;
+  color: var(--off); margin-bottom: 1.25rem; letter-spacing: 0.01em;
+}
+.stretch-hl-orange { color: var(--orange); }
+.stretch-hl-cyan   { color: var(--cyan); }
+.stretch-sub {
+  font-size: 1rem; color: #888; line-height: 1.75; max-width: 600px;
+}
+.stretch-sub strong { color: var(--off); font-weight: 600; }
+
+/* 3-card flow */
+.stretch-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 0; align-items: center;
+}
+.stretch-arrow {
+  font-family: var(--serif); font-size: 3rem; font-weight: 900;
+  color: #2a2a2a; padding: 0 1.5rem; line-height: 1;
+  align-self: center; text-align: center;
+}
+.stretch-card {
+  padding: 2rem; border-radius: 4px;
+  display: flex; flex-direction: column; gap: 0.75rem;
+  height: 100%;
+}
+.sc-violet { background: var(--violet); }
+.sc-lime   { background: var(--lime); }
+.sc-orange { background: var(--orange); }
+.stretch-card-icon {
+  font-family: var(--serif); font-size: 2.5rem; font-weight: 900;
+  line-height: 1; text-transform: uppercase;
+}
+.sc-violet .stretch-card-icon { color: rgba(255,255,255,0.5); }
+.sc-lime   .stretch-card-icon { color: rgba(13,13,13,0.35); }
+.sc-orange .stretch-card-icon { color: rgba(255,255,255,0.5); }
+.stretch-card-title {
+  font-family: var(--serif); font-size: 1.5rem; font-weight: 900;
+  text-transform: uppercase; line-height: 1.05;
+}
+.sc-violet .stretch-card-title { color: #fff; }
+.sc-lime   .stretch-card-title { color: var(--ink); }
+.sc-orange .stretch-card-title { color: #fff; }
+.stretch-card-body {
+  font-size: 0.85rem; line-height: 1.65; font-weight: 400;
+}
+.sc-violet .stretch-card-body { color: rgba(255,255,255,0.65); }
+.sc-lime   .stretch-card-body { color: rgba(13,13,13,0.6); }
+.sc-orange .stretch-card-body { color: rgba(255,255,255,0.7); }
+
+/* bottom proof + quote row */
+.stretch-bottom {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  border-top: 1px solid #1e1e1e; padding-top: 3rem;
+}
+.stretch-proof { display: flex; flex-direction: column; gap: 1.5rem; }
+.stretch-proof-item { display: flex; align-items: flex-start; gap: 1rem; }
+.sp-icon {
+  width: 40px; height: 40px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 700;
+}
+.sp-title {
+  font-family: var(--serif); font-size: 1.1rem; font-weight: 900;
+  text-transform: uppercase; color: var(--off); margin-bottom: 0.25rem;
+}
+.sp-body { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+.stretch-quote {
+  display: flex; flex-direction: column; gap: 1rem;
+  padding: 2.5rem; background: var(--ink2);
+  border: 1px solid #2a2a2a; border-radius: 4px;
+}
+.sq-bar { width: 3rem; height: 4px; background: var(--lime); border-radius: 2px; }
+.sq-text {
+  font-family: var(--serif); font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-weight: 900; text-transform: uppercase; line-height: 1.1;
+  color: var(--off); letter-spacing: 0.01em;
+}
+.sq-attr { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.12em; }
+
+/* ─── RESPONSIVE ───────────────────────────────── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+  .hero-right { display: none; }
+  .stats-bar { grid-template-columns: 1fr; }
+  .stat-block { border-right: none; border-bottom: 1px solid #1e1e1e; }
+  .stat-block:last-child { border-bottom: none; }
+  .stretch-grid { grid-template-columns: 1fr; }
+  .stretch-arrow { transform: rotate(90deg); padding: 0.5rem 0; font-size: 2rem; }
+  .stretch-bottom { grid-template-columns: 1fr; gap: 2rem; }
+  .fast-section { grid-template-columns: 1fr; }
+  .fast-left { padding: 2.5rem; flex-direction: row; justify-content: flex-start; }
+  .fast-content { padding: 2.5rem 1.5rem; }
+  .fast-cards { flex-direction: column; }
+  .grid-3 { grid-template-columns: repeat(2,1fr); }
+  .grid-4 { grid-template-columns: repeat(2,1fr); }
+  .sw-grid { grid-template-columns: repeat(4,1fr); }
+  .contact-section { grid-template-columns: 1fr; gap: 3rem; }
+  nav { padding: 0.85rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  section.work { padding: 4rem 1.5rem; }
+  .callout { flex-direction: column; align-items: flex-start; }
+  .contact-section { padding: 4rem 1.5rem; }
+  footer { padding: 1.5rem; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- BACK TO TOP -->
+<a href="#top" class="back-top" id="backTop">↑</a>
+
+<!-- TOP MARQUEE -->
+<div class="marquee-outer">
+  <div class="marquee-track">
+    <span class="marquee-item">3D Visualization <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Video Animation <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Motion Graphics <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Social Media Design <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Branding <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Technical Drafting <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Graphic Design <span class="marquee-dot">★</span></span>
+    <!-- repeat for seamless loop -->
+    <span class="marquee-item">3D Visualization <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Video Animation <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Motion Graphics <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Social Media Design <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Branding <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Technical Drafting <span class="marquee-dot">★</span></span>
+    <span class="marquee-item">Graphic Design <span class="marquee-dot">★</span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="top">
+  <a href="#top" class="nav-logo">
+    <!-- White logo for dark nav — swap src to your hosted GIF or keep this path -->
+    <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/published/logo-brei-white.png" alt="Brei Laurio Logo">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#3dvis">3D Vis</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#social-img">Social</a></li>
+    <li><a href="#social-vid">Videos</a></li>
+    <li><a href="#branding">Branding</a></li>
+    <li><a href="#contact" class="nav-hire">Hire Me ✦</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for projects · Pasig City, PH
+    </div>
+    <h1 class="hero-name">
+      <span class="c-lime">Brei</span><br>
+      <span class="c-orange">Lau</span>rio
+    </h1>
+    <p class="hero-role">Multimedia Artist &nbsp;/&nbsp; Designer</p>
+    <p class="hero-bio">
+      I turn <strong>blank canvases into scroll-stopping work</strong> — 3D renders, motion graphics, branding, social content, and everything in between.
+      11+ years in, still having too much fun to stop.
+    </p>
+    <div class="hero-pills">
+      <span class="pill p-lime">3D Visualization</span>
+      <span class="pill p-orange">Video Animation</span>
+      <span class="pill p-cyan">Motion Graphics</span>
+      <span class="pill p-violet">Branding</span>
+      <span class="pill p-yellow">Social Media</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Let's Work Together →</a>
+      <a href="https://www.behance.net/bplaurio" target="_blank" class="btn-ghost">View on Behance ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div style="position:relative;">
+      <div class="logo-showcase">
+        <!-- Animated logo GIF — drop your Logo.gif file next to this HTML or update path -->
+        <img src="Logo.gif" alt="Brei Laurio animated logo">
+      </div>
+      <div class="logo-float-tag tag-tl">SketchUp · KeyShot</div>
+      <div class="logo-float-tag tag-tr">Motion ✦</div>
+      <div class="logo-float-tag tag-bl">Ps · Ai · Ae · Pr</div>
+      <div class="logo-float-tag tag-br">AutoCAD · Lumion</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-block reveal">
+    <div class="stat-num s-lime">11+</div>
+    <div class="stat-label">Years of Experience</div>
+    <div class="stat-note">Freelancing since 2015 · still going strong</div>
+  </div>
+  <div class="stat-block reveal">
+    <div class="stat-num s-orange">5</div>
+    <div class="stat-label">Creative Disciplines</div>
+    <div class="stat-note">3D · Video · Motion · Social · Branding</div>
+  </div>
+  <div class="stat-block reveal">
+    <div class="stat-num s-cyan">10+</div>
+    <div class="stat-label">Software Mastered</div>
+    <div class="stat-note">Adobe Suite · AutoCAD · SketchUp · KeyShot · AI tools & more</div>
+  </div>
+</div>
+
+<!-- ─── FAST TURNAROUND SECTION ──────────────── -->
+<div class="fast-section">
+  <div class="fast-left">
+    <div class="fast-clock">
+      <span class="clock-hand" id="clockHand"></span>
+      <span class="clock-center"></span>
+    </div>
+    <div class="fast-label">Turnaround Time</div>
+  </div>
+  <div class="fast-content">
+    <div class="fast-eyebrow">⚡ Why Clients Keep Coming Back</div>
+    <h2 class="fast-heading">Need It<br><span class="fast-highlight">Tomorrow?</span><br>Say Less.</h2>
+    <p class="fast-body">
+      Most designers say "give me two weeks." I say "send me the brief."
+      Fast turnaround isn't just a skill — it's basically my love language.
+      Rush job? Overnight revision? Last-minute client panic?
+      <strong>I've been there. I've delivered.</strong> Every. Single. Time.
+    </p>
+    <div class="fast-cards">
+      <div class="fast-card fast-c1">
+        <div class="fast-card-num">24H</div>
+        <div class="fast-card-label">Rush deliveries handled</div>
+      </div>
+      <div class="fast-card fast-c2">
+        <div class="fast-card-num">0</div>
+        <div class="fast-card-label">Times I've missed a deadline</div>
+      </div>
+      <div class="fast-card fast-c3">
+        <div class="fast-card-num">∞</div>
+        <div class="fast-card-label">Coffees consumed in the process</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PHOTO MANIPULATION STRENGTH ──────────────── -->
+<div class="stretch-section">
+  <div class="stretch-top">
+    <div class="stretch-eyebrow">✦ The Art of Making More From Less</div>
+    <h2 class="stretch-heading">One Image.<br><span class="stretch-hl-orange">Infinite</span> <span class="stretch-hl-cyan">Scenes.</span></h2>
+    <p class="stretch-sub">
+      Give me one product photo and I'll give you a campaign.
+      Heavy photo manipulation, creative compositing, and the kind of
+      <strong>"wait — that's the same image?!"</strong> energy that keeps clients coming back.
+    </p>
+  </div>
+
+  <div class="stretch-grid">
+    <div class="stretch-card sc-violet">
+      <div class="stretch-card-icon">1×</div>
+      <div class="stretch-card-title">One Source Image</div>
+      <div class="stretch-card-body">Client gives you a single product shot on a white background. That's it. That's all you get.</div>
+    </div>
+    <div class="stretch-arrow">→</div>
+    <div class="stretch-card sc-lime">
+      <div class="stretch-card-icon">✦</div>
+      <div class="stretch-card-title">Photo Manipulation Magic</div>
+      <div class="stretch-card-body">Cut, composite, relight, recolor, rebuild the scene. The product goes everywhere — beaches, kitchens, outer space, whatever the brief needs.</div>
+    </div>
+    <div class="stretch-arrow">→</div>
+    <div class="stretch-card sc-orange">
+      <div class="stretch-card-icon">✦</div>
+      <div class="stretch-card-title">Unique Postings</div>
+      <div class="stretch-card-body">Different moods, backgrounds, layouts, seasons. Each one looks original. Nobody knows it started as the same photo. That's the skill.</div>
+    </div>
+  </div>
+
+  <div class="stretch-bottom">
+    <div class="stretch-proof">
+      <div class="stretch-proof-item">
+        <span class="sp-icon" style="background:var(--lime);color:var(--ink)">⚡</span>
+        <div>
+          <div class="sp-title">Low assets? No problem.</div>
+          <div class="sp-body">Worked with clients who had almost zero image bank. Built entire visual identities from near nothing.</div>
+        </div>
+      </div>
+      <div class="stretch-proof-item">
+        <span class="sp-icon" style="background:var(--orange);color:#fff">✎</span>
+        <div>
+          <div class="sp-title">Product-first thinking.</div>
+          <div class="sp-body">Specialised in making products look premium — regardless of original photo quality or lighting.</div>
+        </div>
+      </div>
+      <div class="stretch-proof-item">
+        <span class="sp-icon" style="background:var(--cyan);color:var(--ink)">∞</span>
+        <div>
+          <div class="sp-title">Content that never runs out.</div>
+          <div class="sp-body">One shoot, dozens of deliverables. Clients with tight budgets love this. Their social feeds don't look it.</div>
+        </div>
+      </div>
+    </div>
+    <div class="stretch-quote">
+      <div class="sq-bar"></div>
+      <div class="sq-text">"Give me one image and a deadline.<br>I'll handle the rest."</div>
+      <div class="sq-attr">— Brei, probably at 2am</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 3D VISUALIZATION ───────────────────────── -->
+<section class="work" id="3dvis">
+  <div class="sec-header reveal">
+    <div class="sec-meta">
+      <span class="sec-num">01 /</span>
+      <h2 class="sec-title"><span class="hl hl-lime">3D</span> Visualization</h2>
+      <p class="sec-tagline">Making flat spaces look dangerously liveable.</p>
+    </div>
+    <a href="https://breilaurio.weebly.com/3d-visualization.html" class="sec-viewall" target="_blank">View All Works →</a>
+  </div>
+  <div class="grid-3 reveal">
+    <div class="gitem">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-1.jpg" alt="3D Visualization 1" loading="lazy">
+      <div class="gitem-overlay ov-lime"><span class="gitem-tag t-lime">3D Render</span></div>
+    </div>
+    <div class="gitem">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-2.jpg" alt="3D Visualization 2" loading="lazy">
+      <div class="gitem-overlay ov-lime"><span class="gitem-tag t-lime">Interior Vis</span></div>
+    </div>
+    <div class="gitem">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-3.jpg" alt="3D Visualization 3" loading="lazy">
+      <div class="gitem-overlay ov-lime"><span class="gitem-tag t-lime">3D Design</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VIDEO ANIMATION ───────────────────────── -->
+<section class="work" id="video">
+  <div class="sec-header reveal">
+    <div class="sec-meta">
+      <span class="sec-num">02 /</span>
+      <h2 class="sec-title">Video <span class="hl hl-orange">Animation</span></h2>
+      <p class="sec-tagline">Because static images are so last season.</p>
+    </div>
+    <a href="https://breilaurio.weebly.com/video-animation.html" class="sec-viewall" target="_blank">View All Works →</a>
+  </div>
+  <div class="grid-4 reveal">
+    <div class="gitem" style="aspect-ratio:4/3">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-11.jpg" alt="Video Animation 1" loading="lazy">
+      <div class="gitem-overlay ov-orange"><span class="gitem-tag t-orange">Motion</span></div>
+    </div>
+    <div class="gitem" style="aspect-ratio:4/3">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-12.jpg" alt="Video Animation 2" loading="lazy">
+      <div class="gitem-overlay ov-orange"><span class="gitem-tag t-orange">Animation</span></div>
+    </div>
+    <div class="gitem" style="aspect-ratio:4/3">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-10.jpg" alt="Video Animation 3" loading="lazy">
+      <div class="gitem-overlay ov-orange"><span class="gitem-tag t-orange">Video Edit</span></div>
+    </div>
+    <a href="https://breilaurio.weebly.com/video-animation.html" class="see-more-tile" target="_blank" style="aspect-ratio:4/3">
+      <span class="see-more-arrow">↗</span>
+      <span class="see-more-text">More Works</span>
+    </a>
+  </div>
+</section>
+
+<!-- WITTY CALLOUT BANNER -->
+<div class="callout reveal">
+  <div>
+    <div class="callout-text">"I make things look good.<br><em>You can quote me on that.</em>"</div>
+    <div class="callout-sub">— Brei Laurio, 11+ years of evidence to back it up</div>
+  </div>
+  <a href="#contact" class="callout-btn">Let's Talk →</a>
+</div>
+
+<!-- ─── SOCIAL MEDIA IMAGES ───────────────────── -->
+<section class="work" id="social-img">
+  <div class="sec-header reveal">
+    <div class="sec-meta">
+      <span class="sec-num">03 /</span>
+      <h2 class="sec-title">Social Media <span class="hl hl-cyan">Images</span></h2>
+      <p class="sec-tagline">Thumb-stopping graphics for the endless scroll.</p>
+    </div>
+    <a href="https://breilaurio.weebly.com/social-media-images.html" class="sec-viewall" target="_blank">View All Works →</a>
+  </div>
+  <div class="grid-4 reveal">
+    <div class="gitem" style="aspect-ratio:1/1">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-4.jpg" alt="Social Media Image 1" loading="lazy">
+      <div class="gitem-overlay ov-cyan"><span class="gitem-tag t-cyan">Social Graphic</span></div>
+    </div>
+    <div class="gitem" style="aspect-ratio:1/1">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-6.jpg" alt="Social Media Image 2" loading="lazy">
+      <div class="gitem-overlay ov-cyan"><span class="gitem-tag t-cyan">Content Design</span></div>
+    </div>
+    <div class="gitem" style="aspect-ratio:1/1">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-5.jpg" alt="Social Media Image 3" loading="lazy">
+      <div class="gitem-overlay ov-cyan"><span class="gitem-tag t-cyan">Social Graphic</span></div>
+    </div>
+    <a href="https://breilaurio.weebly.com/social-media-images.html" class="see-more-tile" target="_blank" style="aspect-ratio:1/1">
+      <span class="see-more-arrow" style="color:var(--cyan)">↗</span>
+      <span class="see-more-text">More Works</span>
+    </a>
+  </div>
+</section>
+
+<!-- ─── SOCIAL MEDIA VIDEOS ───────────────────── -->
+<section class="work" id="social-vid">
+  <div class="sec-header reveal">
+    <div class="sec-meta">
+      <span class="sec-num">04 /</span>
+      <h2 class="sec-title">Social Media <span class="hl hl-violet">Videos</span></h2>
+      <p class="sec-tagline">Moving pictures. Literally.</p>
+    </div>
+    <a href="https://breilaurio.weebly.com/social-media-videos.html" class="sec-viewall" target="_blank">View All Works →</a>
+  </div>
+  <div class="grid-4 reveal">
+    <div class="gitem" style="aspect-ratio:1/1">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-7.jpg" alt="Social Video 1" loading="lazy">
+      <div class="gitem-overlay ov-violet"><span class="gitem-tag t-violet">Social Video</span></div>
+    </div>
+    <div class="gitem" style="aspect-ratio:1/1">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-8.jpg" alt="Social Video 2" loading="lazy">
+      <div class="gitem-overlay ov-violet"><span class="gitem-tag t-violet">Video Content</span></div>
+    </div>
+    <div class="gitem" style="aspect-ratio:1/1">
+      <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/artboard-9.jpg" alt="Social Video 3" loading="lazy">
+      <div class="gitem-overlay ov-violet"><span class="gitem-tag t-violet">Social Video</span></div>
+    </div>
+    <a href="https://breilaurio.weebly.com/social-media-videos.html" class="see-more-tile" target="_blank" style="aspect-ratio:1/1">
+      <span class="see-more-arrow" style="color:var(--violet)">↗</span>
+      <span class="see-more-text">More Works</span>
+    </a>
+  </div>
+</section>
+
+<!-- ─── BRANDING ──────────────────────────────── -->
+<section class="work" id="branding">
+  <div class="sec-header reveal">
+    <div class="sec-meta">
+      <span class="sec-num">05 /</span>
+      <h2 class="sec-title"><span class="hl hl-yellow">Branding</span></h2>
+      <p class="sec-tagline">Making brands memorable. (Like mine. You remembered it, right?)</p>
+    </div>
+    <a href="https://breilaurio.weebly.com/branding1.html" class="sec-viewall" target="_blank">View All Works →</a>
+  </div>
+  <div class="grid-3 reveal">
+    <!-- Branding images — update with your actual branding project images -->
+    <div class="gitem" style="background:var(--ink3);display:flex;align-items:center;justify-content:center;min-height:220px;">
+      <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);letter-spacing:0.15em">→ Add branding images here</span>
+    </div>
+    <div class="gitem" style="background:var(--ink3);display:flex;align-items:center;justify-content:center;min-height:220px;">
+      <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);letter-spacing:0.15em">→ Add branding images here</span>
+    </div>
+    <a href="https://breilaurio.weebly.com/branding1.html" class="see-more-tile" target="_blank" style="min-height:220px">
+      <span class="see-more-arrow" style="color:var(--yellow)">↗</span>
+      <span class="see-more-text">See All Branding</span>
+    </a>
+  </div>
+</section>
+
+<!-- ─── SOFTWARE ─────────────────────────────── -->
+<div class="software-section">
+  <div class="sw-label">Tools of the Trade</div>
+  <div class="sw-grid">
+    <div class="sw-item sw-1">
+      <span class="sw-abbr">Ps</span>
+      <span class="sw-name">Photoshop</span>
+    </div>
+    <div class="sw-item sw-2">
+      <span class="sw-abbr">Ai</span>
+      <span class="sw-name">Illustrator</span>
+    </div>
+    <div class="sw-item sw-3">
+      <span class="sw-abbr">Ae</span>
+      <span class="sw-name">After Effects</span>
+    </div>
+    <div class="sw-item sw-4">
+      <span class="sw-abbr">Pr</span>
+      <span class="sw-name">Premiere</span>
+    </div>
+    <div class="sw-item sw-5">
+      <span class="sw-abbr">KS</span>
+      <span class="sw-name">KeyShot</span>
+    </div>
+    <div class="sw-item sw-6">
+      <span class="sw-abbr">LMN</span>
+      <span class="sw-name">Lumion</span>
+    </div>
+    <div class="sw-item sw-7">
+      <span class="sw-abbr">SKP</span>
+      <span class="sw-name">SketchUp</span>
+    </div>
+    <div class="sw-item sw-8">
+      <span class="sw-abbr">CAD</span>
+      <span class="sw-name">AutoCAD</span>
+    </div>
+    <div class="sw-divider">
+      <span class="sw-divider-label">✦ AI Tools</span>
+      <span class="sw-divider-line"></span>
+    </div>
+    <div class="sw-item sw-9">
+      <span class="sw-abbr">GPT</span>
+      <span class="sw-name">ChatGPT</span>
+    </div>
+    <div class="sw-item sw-4">
+      <span class="sw-abbr">CLD</span>
+      <span class="sw-name">Claude</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONTACT ───────────────────────────────── -->
+<section class="contact-section" id="contact">
+  <div>
+    <div class="contact-eyebrow">Get in Touch</div>
+    <h2 class="contact-heading">Let's Create<br><span>Together.</span></h2>
+    <p class="contact-body">
+      Got a project? A wild idea? An urgent deadline you forgot about?
+      Whatever it is — I'm here for it. Based in Pasig City, Metro Manila.
+      Open to remote work, local collabs, and everything in between.
+    </p>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/breilaurio" class="social-link" target="_blank">
+        <span class="social-icon">in</span> linkedin.com/in/breilaurio
+      </a>
+      <a href="https://www.behance.net/bplaurio" class="social-link" target="_blank">
+        <span class="social-icon">Be</span> behance.net/bplaurio
+      </a>
+      <a href="mailto:breilaurio@gmail.com" class="social-link">
+        <span class="social-icon">@</span> breilaurio@gmail.com
+      </a>
+      <a href="tel:+639972105985" class="social-link">
+        <span class="social-icon">✆</span> +63 997 210 5985
+      </a>
+    </div>
+  </div>
+  <div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Name *</label>
+          <input type="text" class="form-input" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" class="form-input" placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input type="tel" class="form-input" placeholder="+63 ...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message *</label>
+        <textarea class="form-textarea" placeholder="Tell me about your project — no idea too big, no timeline too scary (well, almost)."></textarea>
+      </div>
+      <button class="form-submit" type="button">Send It! ✦</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────── -->
+<footer>
+  <a href="#top" class="footer-logo">
+    <img src="https://breilaurio.weebly.com/uploads/1/3/6/7/136715870/published/logo-brei-white.png" alt="Brei Laurio">
+  </a>
+  <div class="footer-mid">
+    Pasig City, Metro Manila · Philippines ·
+    <a href="https://www.linkedin.com/in/breilaurio" target="_blank">LinkedIn</a> ·
+    <a href="https://www.behance.net/bplaurio" target="_blank">Behance</a>
+  </div>
+  <div class="footer-copy">© Brei Laurio 2026. All rights reserved.</div>
+</footer>
+
+<!-- ─── SCRIPTS ───────────────────────────────── -->
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Back to top visibility
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', window.scrollY > 400);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in-view');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObserver.observe(el));
+</script>
+
+</body>
+</html>
